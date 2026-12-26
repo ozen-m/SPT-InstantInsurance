@@ -44,7 +44,7 @@ public class TakeItemsHelper(
         }
 
         var toDelete = new HashSet<MongoId>();
-        
+
         // Populate a Map object of items for quick lookup by their ID and use it to populate a Map of main-parent items
         // and each of their attachments. For example, a gun mapped to each of its attachments.
         var itemsMap = insuredItems.GenerateItemsMap();
@@ -142,7 +142,7 @@ public class TakeItemsHelper(
                 attachments = [];
                 mainParentToAttachmentsMap[mainParent.Id] = attachments;
             }
-            
+
             attachments.Add(insuredItem);
         }
 
@@ -306,6 +306,8 @@ public class TakeItemsHelper(
         // Mark to delete if trader id is not found
         return weightedAttachmentByPrice
             .Where(attachment => attachment.Value >= insuranceConfig.MinAttachmentRoublePriceToBeTaken)
-            .Count(attachment => insuranceController.RollForDelete(tradersMap.TryGetValue(attachment.Key, out var id) ? id : MongoId.Empty()) ?? true);
+            .Count(attachment =>
+                insuranceController.RollForDelete(tradersMap.TryGetValue(attachment.Key, out var id) ? id : MongoId.Empty()) ?? true
+            );
     }
 }

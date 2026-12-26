@@ -92,9 +92,7 @@ public class DI
             services.AddSingleton(configEntry.Key, configEntry.Value);
         }
 
-
         var diHandler = new DependencyInjectionHandler(services);
-
 
         #region MODS
 
@@ -121,7 +119,8 @@ public class DI
         }
     }
 
-    public static T Get<T>() where T : notnull
+    public static T Get<T>()
+        where T : notnull
     {
         return _serviceProvider == null
             ? throw new InvalidOperationException("Service provider not initialized")

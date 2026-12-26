@@ -78,12 +78,12 @@ public class InstantInsuranceController(
                 if (!packages.TryGetValue(insuredItem.TId, out var package))
                 {
                     // Create new insurance package for trader
-                    package = new Insurance { TraderId = insuredItem.TId, Items = [], };
+                    package = new Insurance { TraderId = insuredItem.TId, Items = [] };
                     packages[insuredItem.TId] = package;
                 }
 
                 package.Items!.Add(child);
-                insuredItems.Add(child); 
+                insuredItems.Add(child);
                 tradersMap.Add(child.Id, insuredItem.TId);
                 continue;
             }
@@ -182,12 +182,11 @@ public class InstantInsuranceController(
                 insurance.Items =
                 [
                     .. insurance.Items.Where(item =>
-                        {
-                            // Get item parents, then check if any will be removed, if so send the item by mail
-                            var parentsIds = GetItemParentsIds(item.Id, itemsMap);
-                            return itemsToDelete.Any(parentsIds.Contains);
-                        }
-                    ),
+                    {
+                        // Get item parents, then check if any will be removed, if so send the item by mail
+                        var parentsIds = GetItemParentsIds(item.Id, itemsMap);
+                        return itemsToDelete.Any(parentsIds.Contains);
+                    }),
                 ];
                 // Subtract items sent by mail
                 itemsRemained -= insurance.Items.Count;
@@ -211,12 +210,15 @@ public class InstantInsuranceController(
         var mailRootItemParentId = new MongoId();
 
         var traderBase = traderHelper.GetTrader(insurance.TraderId, sessionId);
-        var maxInsuranceStorageTime = insuranceConfig.StorageTimeOverrideSeconds > 0d
-            ? insuranceConfig.StorageTimeOverrideSeconds
-            : timeUtil.GetHoursAsSeconds((int)traderBase!.Insurance!.MaxStorageTime!);
+        var maxInsuranceStorageTime =
+            insuranceConfig.StorageTimeOverrideSeconds > 0d
+                ? insuranceConfig.StorageTimeOverrideSeconds
+                : timeUtil.GetHoursAsSeconds((int)traderBase!.Insurance!.MaxStorageTime!);
         var systemData = new SystemData
         {
-            Date = timeUtil.GetBsgDateMailFormat(), Time = timeUtil.GetBsgTimeMailFormat(), Location = mapId,
+            Date = timeUtil.GetBsgDateMailFormat(),
+            Time = timeUtil.GetBsgTimeMailFormat(),
+            Location = mapId,
         };
         var dialogueTemplates = tradersTable.GetTrader(insurance.TraderId)!.Dialogue;
 
@@ -233,8 +235,8 @@ public class InstantInsuranceController(
     private bool ShouldKeepAmmo(Item item)
     {
         return !config.LoseAmmoInMagazines
-               && itemHelper.IsOfBaseclass(item.Template, BaseClasses.AMMO)
-               && MagazineSlotIds.Contains(item.SlotId ?? string.Empty);
+            && itemHelper.IsOfBaseclass(item.Template, BaseClasses.AMMO)
+            && MagazineSlotIds.Contains(item.SlotId ?? string.Empty);
     }
 
     /// <summary>
@@ -277,7 +279,10 @@ public class InstantInsuranceController(
         }
 
         var insuredItemsIds = insuredItems.Select(i => i.Id).ToHashSet();
-        pmcData.InsuredItems = [.. pmcData.InsuredItems.Where(insuredItem => !insuredItemsIds.Contains(insuredItem.ItemId.GetValueOrDefault()))];
+        pmcData.InsuredItems =
+        [
+            .. pmcData.InsuredItems.Where(insuredItem => !insuredItemsIds.Contains(insuredItem.ItemId.GetValueOrDefault())),
+        ];
     }
 
     private void LogAfterProcessing(
@@ -290,19 +295,21 @@ public class InstantInsuranceController(
         int deletedCount
     )
     {
-        L.Info($"""
-                Insurance Report
-                Player: {nickname}
-                Map: {mapId}
-                -
-                Processed: {processedCount}
-                Insured: {insuredCount}
-                Not-Insured: {processedCount - insuredCount}
-                -
-                Remained: {remainedCount}
-                Sent by Mail: {sentCount}
-                Removed: {deletedCount}
-                """);
+        L.Info(
+            $"""
+            Insurance Report
+            Player: {nickname}
+            Map: {mapId}
+            -
+            Processed: {processedCount}
+            Insured: {insuredCount}
+            Not-Insured: {processedCount - insuredCount}
+            -
+            Remained: {remainedCount}
+            Sent by Mail: {sentCount}
+            Removed: {deletedCount}
+            """
+        );
     }
 
     public static HashSet<Item> GetAllItemsLostOnDeath(InRaidHelper inRaidHelper, PmcData pmcData)
@@ -325,7 +332,7 @@ public class InstantInsuranceController(
     /// <summary>
     /// Modified <see cref="ItemHelper.GetEquipmentParent"/><br></br><br></br>
     /// This gives a HashSet of all the equipment's parents.
-    /// 
+    ///
     /// Retrieves the equipment parent item for a given item.<br></br><br></br>
     ///
     /// This method traverses up the hierarchy of items starting from a given `itemId`, until it finds the equipment
@@ -359,7 +366,12 @@ public class InstantInsuranceController(
     }
 
     public static readonly FrozenSet<string> MagazineSlotIds =
-        ["cartridges", "patron_in_weapon", "patron_in_weapon_000", "patron_in_weapon_001"];
+    [
+        "cartridges",
+        "patron_in_weapon",
+        "patron_in_weapon_000",
+        "patron_in_weapon_001",
+    ];
 
     public static readonly FrozenSet<string> EquipmentSlotsAsStrings =
     [

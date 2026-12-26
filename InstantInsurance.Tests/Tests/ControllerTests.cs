@@ -141,8 +141,7 @@ public class ControllerTests
         var expectedItemsToRemain = GetAllInsuredItems(_originalPmcData, itemsToLose);
 
         var actualRemainingItems = GetAllItemsLostOnDeath(_modifiedPmcData).Where(IsNotAmmo); // Remove ammo from equation
-        var actualRemainingNonInsuredItems =
-            GetAllNonInsuredItems(_originalPmcData, actualRemainingItems); // Use original to check if they're insured
+        var actualRemainingNonInsuredItems = GetAllNonInsuredItems(_originalPmcData, actualRemainingItems); // Use original to check if they're insured
 
         using (Assert.EnterMultipleScope())
         {
@@ -212,9 +211,9 @@ public class ControllerTests
         _controller.ProcessInventory(_modifiedPmcData, _sessionId);
 
         var ammoInMagazinesToRemain = GetAllItemsLostOnDeath(_originalPmcData)
-           .Where(IsAmmo)
-           .Where(IsInMagazine)
-           .Where(i => IsParentInsured(_originalPmcData, i));
+            .Where(IsAmmo)
+            .Where(IsInMagazine)
+            .Where(i => IsParentInsured(_originalPmcData, i));
 
         var remainingAmmoItems = GetAllItemsLostOnDeath(_modifiedPmcData).Where(IsAmmo);
         var ammoInMagazines = remainingAmmoItems.Where(IsInMagazine);

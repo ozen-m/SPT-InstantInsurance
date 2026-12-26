@@ -13,9 +13,7 @@ public class DeleteInventoryPatch : AbstractPatch
 {
     private static InstantInsuranceController _controller = null!;
 
-    public DeleteInventoryPatch(
-        InstantInsuranceController controller
-    )
+    public DeleteInventoryPatch(InstantInsuranceController controller)
     {
         _controller = controller;
     }

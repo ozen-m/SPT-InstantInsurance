@@ -33,7 +33,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-<!--    <PublicizerClearCacheOnClean>true</PublicizerClearCacheOnClean>-->
+    <!--    <PublicizerClearCacheOnClean>true</PublicizerClearCacheOnClean>-->
   </PropertyGroup>
 
   <Target Name="SetOutput" AfterTargets="Build">
