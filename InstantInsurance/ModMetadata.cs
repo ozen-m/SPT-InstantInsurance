@@ -23,5 +23,5 @@ public record ModMetadata : IModMetadata
     ];
     public Dictionary<string, Range>? ModDependencies { get; init; }
     public string? Url { get; init; } = "https://github.com/ozen-m/SPT-InstantInsurance";
-    public string License { get; init; } = "MIT";
+    public string License { get; init; } = "GNU GPLv3";
 }

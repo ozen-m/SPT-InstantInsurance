@@ -41,6 +41,7 @@
     <ItemGroup>
       <OutputDLL Include="$(TargetPath)" />
       <OutputDLL Include="$(TargetDir)$(TargetName).pdb" />
+      <OutputDLL Include="..\LICENSE" />
       <Config Include="$(TargetDir)\config\**\*" />
     </ItemGroup>
   </Target>
