@@ -1,13 +1,14 @@
 # Instant Insurance
-Receive your insured items immediately after death!
+Keep your insured items equipped after death!
 
-Prapor and Therapist's teams have been reorganized — they're now faster and more efficient at recovering your items, delivering them straight to your equipment.
+Prapor and Therapist's teams have been reorganized — they're now faster and more efficient at recovering your items, delivering them straight to you keeping them ___equipped___.
 ___
-
-_**NOTICE**_: This mod processes insurance immediately _**ONLY AFTER DEATH**_. When surviving a raid, your items dropped in-raid goes through the _regular_ insurance system.
-
-_**NOTICE**_: Be sure to _insure_ the items you want to keep.
+> _**NOTICE**_: This mod processes insurance immediately _**ONLY AFTER DEATH**_. When surviving a raid, your items dropped in-raid goes through the _regular_ insurance system.
+>
+> _**NOTICE**_: Be sure to _insure_ the items you want to keep.
 ___
+> _**KNOWN ISSUES**_: Conflicts with SPT's `lostOnDeath.wipeOnRaidStart` configuration. It is recommended to set `wipeOnRaidStart` to `false` and install [DrakiaXYZ's NoCheese](https://sp-mod.com/mod/2032/nocheese) mod instead for the same functionality.
+---
 
 ### Configuration
 In the configuration file `config.json`
