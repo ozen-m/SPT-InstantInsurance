@@ -12,6 +12,7 @@ using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Servers;
 using SPTarkov.Server.Core.Services.Profile;
 using SPTarkov.Server.Core.Services.Server;
+using Info = SPTarkov.Server.Core.Models.Eft.Profile.Info;
 
 namespace InstantInsurance.Tests.Tests;
 
@@ -53,7 +54,8 @@ public class ControllerTests
         // Load fresh dev profile
         await _saveServer.LoadProfileAsync(_sessionId, _tcs?.Token ?? CancellationToken.None);
         var profile = _saveServer.GetProfile(_sessionId);
-        profile.ProfileInfo?.InvalidOrUnloadableProfile = true; // Disable saving
+        var property = typeof(Info).GetProperty(nameof(Info.InvalidOrUnloadableProfile)) ?? throw new NullReferenceException();
+        property.SetValue(profile.ProfileInfo, true); // Disable saving
         profile.CharacterData.PmcData.Inventory.Items = profile.CharacterData.PmcData.Inventory.Items.AdoptOrphanedItems(MongoId.Empty()); // Adopt orphans for post orphan check
         _originalPmcData = profile.CharacterData.PmcData;
     }

@@ -52,7 +52,7 @@ public class DI
 
         var serviceProvider = services.BuildServiceProvider();
         var dbImporter = serviceProvider.GetRequiredService<DatabaseImporter>();
-        var tables = dbImporter.LoadDatabaseAsync(false).GetAwaiter().GetResult();
+        var tables = dbImporter.LoadDatabaseAsync().GetAwaiter().GetResult();
 
         return tables ?? throw new InvalidOperationException("Tables aren't loaded lol");
     }
@@ -65,7 +65,15 @@ public class DI
         }
 
         var mockLogger = new MockLogger<DI>();
-        var configuration = ConfigLoader.Initialize(mockLogger).GetAwaiter().GetResult();
+        var configuration = ConfigLoader.Initialize(true, mockLogger).GetAwaiter().GetResult();
+
+        // Events would otherwise switch on by the date the tests run and change bot and loot data, tests that need one force it
+        ((SeasonalEventConfig)configuration[typeof(SeasonalEventConfig)]).EnableSeasonalEventDetection = false;
+
+        // The "system" locale would follow the language of the machine running the tests, tests expect English text
+        var localeConfig = (LocaleConfig)configuration[typeof(LocaleConfig)];
+        localeConfig.GameLocale = "en";
+        localeConfig.ServerLocale = "en";
 
         var services = new ServiceCollection();
         services.AddSingleton(mockLogger);
@@ -76,16 +84,7 @@ public class DI
 
         var locales = ProgramHelpers.CreateEarlyLocaleTable() ?? throw new InvalidOperationException("Locales aren't loaded lmao");
         var db = SetupDB(configuration, locales, mockLogger);
-        services.AddSingleton(db.Bots);
-        services.AddSingleton(db.Hideout);
-        services.AddSingleton(db.Locales);
-        services.AddSingleton(db.Locations);
-        services.AddSingleton(db.Match);
-        services.AddSingleton(db.Templates);
-        services.AddSingleton(db.Traders);
-        services.AddSingleton(db.Globals);
-        services.AddSingleton(db.Server);
-        services.AddSingleton(db.Settings);
+        db.AddToServices(services);
 
         foreach (var configEntry in configuration)
         {
